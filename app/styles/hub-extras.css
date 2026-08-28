@@ -1,0 +1,270 @@
+/* ─── Party Mode: Luxury Rumba ──────────────────────────────────────────── */
+/* Design principle: near-black dominates, gold appears only as fine detail   */
+
+[data-party-mode="true"] {
+  --surface:     #0c0b0a;
+  --bg:          #080706;
+  --heading:     #f0ede8;          /* warm white — not gold */
+  --accent:      #b8892a;          /* muted gold, used sparingly */
+  --accent-soft: rgba(184, 137, 42, 0.07);
+  --text:        #c8c2ba;          /* warm light grey */
+  --text-muted:  #5a5550;          /* charcoal grey */
+  --divider:     #1a1815;
+  --overlay:     rgba(0, 0, 0, 0.82);
+}
+
+/* Header — barely-there gold rule under title */
+[data-party-mode="true"] .mem-hub-header {
+  border-bottom-color: rgba(184, 137, 42, 0.18);
+  background: transparent;
+}
+
+/* Title: white, italic, no shimmer — clean luxury */
+[data-party-mode="true"] .mem-hub-header h1 {
+  color: #f0ede8;
+  background: none;
+  -webkit-text-fill-color: unset;
+}
+
+/* "Boda de" kicker above title */
+[data-party-mode="true"] .mem-hub-header p {
+  color: #5a5550;
+}
+
+/* Bottom nav — near-black, one thin gold accent line on active */
+[data-party-mode="true"] .mem-hub-nav {
+  background: #0c0b0a;
+  border-top: 1px solid #1a1815;
+}
+
+[data-party-mode="true"] .mem-hub-nav__item {
+  color: #3d3a36;
+}
+
+[data-party-mode="true"] .mem-hub-nav__item--active {
+  background: transparent;
+  color: #f0ede8;
+  position: relative;
+}
+
+[data-party-mode="true"] .mem-hub-nav__item--active::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 1px;
+  background: #b8892a;
+  border-radius: 1px;
+}
+
+[data-party-mode="true"] .mem-hub-nav__item--center:not(.mem-hub-nav__item--active) {
+  color: #4a4742;
+}
+
+/* Section kicker — very subtle gold */
+[data-party-mode="true"] .mem-hub-section__kicker {
+  color: #b8892a;
+  letter-spacing: 0.22em;
+}
+
+/* Bingo cells — dark, thin border, no glow */
+[data-party-mode="true"] .mem-bingo-cell__face--front {
+  background: #141210;
+  border: 1px solid #252220;
+}
+
+[data-party-mode="true"] .mem-bingo-cell__face--back {
+  background: #141210;
+  border: 1px solid rgba(184, 137, 42, 0.3);
+}
+
+[data-party-mode="true"] .mem-bingo-cell__done-text {
+  color: #f0ede8;
+  font-size: 0.6rem;
+}
+
+[data-party-mode="true"] .mem-bingo-cell__redo-hint {
+  color: #5a5550;
+}
+
+/* Gallery FAB — dark with gold text */
+[data-party-mode="true"] .mem-gallery-fab {
+  background: #141210;
+  border: 1px solid rgba(184, 137, 42, 0.35);
+  color: #e8c878;
+  font-weight: 600;
+  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.7);
+}
+
+[data-party-mode="true"] .mem-gallery-modal__upload {
+  background: #e8c878;
+  color: #141210;
+  font-weight: 600;
+}
+
+/* Cards / heroes — dark surface, barely visible border */
+[data-party-mode="true"] .mem-hub-table__hero,
+[data-party-mode="true"] .mem-hub-group__card {
+  background: #111009;
+  border-color: #1e1c18;
+  box-shadow: 0 6px 28px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Seating chip */
+[data-party-mode="true"] .mem-hub-table__chip--accent {
+  background: transparent;
+  border: 1px solid rgba(184, 137, 42, 0.4);
+  color: #b8892a;
+}
+
+/* Install CTA */
+[data-party-mode="true"] .mem-hub-install__cta {
+  border-color: #252220;
+  background: #111009;
+  color: #c8c2ba;
+}
+
+/* BINGO gallery tag */
+[data-party-mode="true"] .mem-gallery-photo__bingo-tag {
+  background: rgba(184, 137, 42, 0.15);
+  border: 1px solid rgba(184, 137, 42, 0.4);
+  color: #b8892a;
+}
+
+/* Leaderboard — first row gets a faint gold left border */
+[data-party-mode="true"] .mem-bingo-lb__item:first-child {
+  background: #111009;
+  border-left: 2px solid #b8892a;
+  border-color: #1e1c18;
+  border-left-color: #b8892a;
+}
+
+/* Page tabs (cartón selector) */
+[data-party-mode="true"] .mem-bingo-page-tab--active {
+  background: transparent;
+  border-bottom: 2px solid #b8892a;
+  color: #f0ede8;
+}
+
+/* ─── Party burst particles ─────────────────────────────────────────────── */
+
+.mem-party-burst {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mem-party-burst__p {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b8892a;
+  opacity: 1;
+  animation: party-burst-fly 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--p-i) * 18ms);
+}
+
+.mem-party-burst__p:nth-child(odd) {
+  background: #f0ede8;
+  width: 3px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+.mem-party-burst__p:nth-child(3n) {
+  background: #d4c4a0;
+  width: 3px;
+  height: 3px;
+}
+
+@keyframes party-burst-fly {
+  0% {
+    transform:
+      rotate(calc(var(--p-i) * 18deg))
+      translateY(0px)
+      scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform:
+      rotate(calc(var(--p-i) * 18deg))
+      translateY(-180px)
+      scale(0.15);
+    opacity: 0;
+  }
+}
+
+/* ── Text size control ─────────────────────────────────────────────────── */
+.text-size-ctrl {
+  position: fixed;
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  left: calc(0.75rem + env(safe-area-inset-left, 0px));
+  bottom: auto;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--surface, #faf9f7);
+  border: 1.5px solid var(--border, #e5e3de);
+  border-radius: 2rem;
+  padding: 0.125rem;
+  box-shadow: 0 2px 14px rgba(60, 56, 48, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.text-size-ctrl__btn {
+  border: none;
+  background: transparent;
+  color: var(--text, #3c3830);
+  font-family: var(--font-sans, sans-serif);
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem;
+  line-height: 1;
+  touch-action: manipulation;
+  transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.text-size-ctrl__btn--sm {
+  font-size: 0.78rem;
+}
+
+.text-size-ctrl__btn--lg {
+  font-size: 1.1rem;
+}
+
+.text-size-ctrl__btn:not(:disabled):hover,
+.text-size-ctrl__btn:not(:disabled):active {
+  background: color-mix(in srgb, var(--accent, #8b7355) 14%, transparent);
+  color: var(--accent, #8b7355);
+}
+
+.text-size-ctrl__btn:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.text-size-ctrl__divider {
+  width: 1px;
+  height: 1.5rem;
+  background: var(--border, #e5e3de);
+  flex-shrink: 0;
+}

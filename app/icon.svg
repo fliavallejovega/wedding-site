@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 932 834" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g transform="matrix(1,0,0,1,-57,-184)">
+        <rect x="57" y="184" width="932" height="834" style="fill:white;"/>
+        <g transform="matrix(1,0,0,1,-9.613675,-106.225263)">
+            <rect x="497.871" y="411" width="14.129" height="551" style="stroke:white;stroke-width:1px;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,-56.613675,246.774737)">
+            <g transform="matrix(37.367788,0,0,33.33133,-5491.36537,-4747.456319)">
+                <g transform="matrix(12,0,0,12,172.145421,156.434579)">
+                </g>
+                <text x="163.565px" y="156.435px" style="font-family:'BodoniModa18pt-Regular', 'Bodoni Moda 18pt';font-size:12px;">D</text>
+            </g>
+            <g transform="matrix(1.5,0,0,0.901408,7.028401,209.006953)">
+                <rect x="397" y="84" width="172" height="71" style="fill:white;"/>
+            </g>
+            <g transform="matrix(3.877655,0,0,3.877655,-266.031424,-1434.418798)">
+                <g transform="matrix(12,0,0,12,285.87228,455.768692)">
+                </g>
+                <text x="241.46px" y="455.769px" style="font-family:'BodoniSvtyTwoSCITCTT-Book', 'Bodoni 72 Smallcaps';font-size:12px;">D<tspan x="252.212px 261.596px 271.352px 277.28px " y="455.769px 455.769px 455.769px 455.769px ">AVID</tspan></text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,-9.613675,247)">
+            <g transform="matrix(34.802503,0,0,33.33133,-5532.473116,-4747.681582)">
+                <g transform="matrix(12,0,0,12,171.305421,156.434579)">
+                </g>
+                <text x="163.565px" y="156.435px" style="font-family:'BodoniModa18pt-Regular', 'Bodoni Moda 18pt';font-size:12px;">B</text>
+            </g>
+            <g transform="matrix(1.5,0,0,0.901408,-395.628631,209.006953)">
+                <rect x="397" y="84" width="172" height="71" style="fill:white;"/>
+            </g>
+            <g transform="matrix(3.791423,0,0,3.791423,-706.744119,-1396.258918)">
+                <g transform="matrix(12,0,0,12,301.50828,455.768692)">
+                </g>
+                <text x="241.46px" y="455.769px" style="font-family:'BodoniSvtyTwoSCITCTT-Book', 'Bodoni 72 Smallcaps';font-size:12px;">B<tspan x="250.532px 259.52px 268.724px 274.712px 284.432px 293.636px " y="455.769px 455.769px 455.769px 455.769px 455.769px 455.769px ">LEIXEN</tspan></text>
+            </g>
+        </g>
+    </g>
+</svg>

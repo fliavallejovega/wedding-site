@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "createdAt": "2026-07-31T21:46:05.784Z",
+        "reason": "Helvetica Neue is the intentional printed-postcard stamp face in .mem-gallery-postcard__date"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "app/styles/hub.css"
+        ],
+        "createdAt": "2026-07-31T21:46:20.240Z",
+        "reason": "Bingo progress bar (.mem-bingo-board__bar) animates width by design; scaleX would distort its radius and min-width"
+      }
+    ]
+  }
+}

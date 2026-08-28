@@ -1,0 +1,90 @@
+/**
+ * Recordatorio "mañana es la boda" vía Resend.
+ * Server-only — never import in client components.
+ */
+import { sendEmail } from "@/lib/email/resend";
+
+export interface ReminderEmailVars {
+  guest_name: string;
+  couple_names: string;
+  wedding_date: string;
+  invite_url: string;
+  hero_image_url?: string;
+}
+
+function render(template: string, vars: ReminderEmailVars): string {
+  return template.replace(/\{\{(\w+)\}\}/g, (_, k) => {
+    return (vars as unknown as Record<string, string>)[k] ?? "";
+  });
+}
+
+export async function sendReminderEmail(
+  to: string,
+  vars: ReminderEmailVars,
+  options?: { guestId?: string }
+): Promise<{ success: boolean; error?: string; messageId?: string }> {
+  const html = render(getReminderHtml(Boolean(vars.hero_image_url)), vars);
+  const result = await sendEmail({
+    to,
+    subject: `Mañana es el gran día — ${vars.couple_names}`,
+    html,
+    fromName: vars.couple_names,
+    tags: options?.guestId ? [{ name: "guest_id", value: options.guestId }] : undefined,
+  });
+  return result.success
+    ? { success: true, messageId: result.messageId }
+    : { success: false, error: result.error };
+}
+
+function getReminderHtml(hasHero: boolean): string {
+  const C = {
+    bg: "#ECE6D8",
+    card: "#FBF8F0",
+    border: "#E4DDCD",
+    olive: "#6E7B63",
+    oliveDark: "#5A6650",
+    heading: "#3B4030",
+    body: "#5E5A4C",
+    muted: "#8A8770",
+  };
+  const hero = hasHero
+    ? `<tr><td style="padding:0;line-height:0;"><img src="{{hero_image_url}}" width="520" alt="" style="display:block;width:100%;max-width:520px;height:230px;object-fit:cover;border:0;border-bottom:1px solid ${C.border};"/></td></tr>`
+    : "";
+
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/></head>
+<body style="margin:0;padding:0;background-color:${C.bg};font-family:Georgia,'Times New Roman',serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${C.bg};padding:40px 16px;">
+    <tr><td align="center">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background-color:${C.card};border:1px solid ${C.border};border-radius:14px;overflow:hidden;">
+        ${hero}
+        <tr><td style="padding:44px 48px 36px;">
+          <table width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding-bottom:20px;text-align:center;">
+            <span style="display:inline-block;width:42px;height:1px;background-color:${C.olive};vertical-align:middle;"></span>
+            &nbsp;<span style="color:${C.olive};font-size:13px;vertical-align:middle;">&#10022;</span>&nbsp;
+            <span style="display:inline-block;width:42px;height:1px;background-color:${C.olive};vertical-align:middle;"></span>
+          </td></tr></table>
+
+          <p style="text-align:center;font-family:Arial,sans-serif;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:${C.muted};margin:0 0 6px;">Mañana es el gran día</p>
+          <p style="text-align:center;font-family:Georgia,serif;font-style:italic;font-size:30px;color:${C.olive};margin:0 0 22px;">{{couple_names}}</p>
+
+          <p style="font-family:Arial,sans-serif;font-size:15px;line-height:1.75;color:${C.body};text-align:center;margin:0 0 28px;">
+            Hola <strong style="color:${C.heading};">{{guest_name}}</strong>,<br/>
+            mañana nos casamos y no podemos esperar a celebrar contigo. Aquí tienes tu invitación con todos los detalles.
+          </p>
+
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;"><tr><td style="text-align:center;">
+            <a href="{{invite_url}}" style="display:inline-block;padding:15px 44px;background-color:${C.olive};color:#FBF8F0;font-family:Arial,sans-serif;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;font-weight:600;border-radius:999px;">Ver mi invitación</a>
+          </td></tr></table>
+
+          <p style="text-align:center;font-family:Arial,sans-serif;font-size:11px;line-height:1.6;color:${C.muted};margin:0;">
+            <a href="{{invite_url}}" style="color:${C.oliveDark};">{{invite_url}}</a>
+          </p>
+        </td></tr>
+        <tr><td style="background-color:#F2EDE1;border-top:1px solid ${C.border};padding:18px 48px;text-align:center;">
+          <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;color:${C.muted};letter-spacing:0.1em;text-transform:uppercase;">Con amor &nbsp;&#10022;&nbsp; {{couple_names}}</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`;
+}

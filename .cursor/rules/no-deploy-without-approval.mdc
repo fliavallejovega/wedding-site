@@ -1,0 +1,29 @@
+---
+description: Prohibido desplegar a Vercel/producción sin confirmación explícita del usuario
+alwaysApply: true
+---
+
+# Sin deploy sin confirmación
+
+Esta plataforma está en **producción** con invitados reales (https://www.bleiydavo.com).
+
+## Prohibido sin aprobación explícita del usuario
+
+- **Nunca** ejecutes `npx vercel deploy`, `vercel deploy --prod`, `vercel deploy --prod --yes`, ni variantes.
+- **Nunca** hagas push a una rama que dispare deploy automático en Vercel.
+- **Nunca** asumas que un bug en producción, un fix listo o un deploy previo autorizan otro deploy.
+
+La frase del usuario debe ser explícita para ese despliegue (p. ej. «despliega a vercel», «deploy a producción»). Un «ok», un reporte de bug o un cambio terminado **no** cuentan.
+
+## Sí puedes sin pedir permiso
+
+- Escribir código y migraciones locales.
+- `npm run build` para validar.
+- Explicar qué falta desplegar y **preguntar** si quiere que lo despliegues.
+
+## Si el usuario pide deploy
+
+1. Usar `npx vercel` (no el CLI global).
+2. Si existe `.vercel/project.json`, validar el proyecto enlazado.
+3. Ejecutar solo tras su confirmación explícita.
+4. Reportar URL de producción, resultado del build y warnings relevantes.
