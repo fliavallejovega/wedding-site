@@ -79,3 +79,31 @@ El soporte multi-evento de boda está detrás de un flag (`lib/feature-flags/mul
 ## Scripts
 
 `npm run dev` (Turbopack) · `npm run build` · `npm run start`. No hay test runner ni linter configurado: valida con `npm run build` antes de dar algo por terminado.
+
+## Git y deploy (Pime Git + Vercel)
+
+Este repo vive en **GitHub** (`fliavallejovega/wedding-site`) y se despliega en **Vercel** (`https://www.bleiydavo.com`). En este Mac **no uses `git` ni `vercel` global a pelo**.
+
+### Git — Pime Git (obligatorio)
+
+| Acción | Comando |
+|--------|---------|
+| Verificar cuenta/origin/SSH | `pime-git verify` |
+| Commit | `pime-git git -- commit -m "mensaje"` |
+| Push | `pime-git push` |
+| Pull | `pime-git pull` |
+| Otro git | `pime-git git -- <args>` |
+
+Cuenta del proyecto: **`fliavallejovega`**. Antes del primer push en un clone nuevo: `pime-git map "<ruta>" fliavallejovega` + `pime-git verify`.
+
+### Deploy — Vercel (solo con confirmación explícita del usuario)
+
+1. Validar `.vercel/project.json` (proyecto `wedding-site`).
+2. Ejecutar **solo** si el usuario lo pide explícitamente para ese despliegue: `npx vercel deploy --prod --yes` (nunca `vercel` global).
+3. Reportar URL de producción, estado del build y warnings relevantes.
+
+Los cambios locales y `npm run build` no requieren permiso; **push** y **deploy** sí (push solo cuando lo pida; deploy siempre con frase explícita).
+
+### Cachés locales (se pueden borrar para liberar espacio)
+
+Regenerables con npm: `.next/`, `*.tsbuildinfo`, `public/sw.js`. No commitear: `.backups/`, `.mobile-audit/`, `.impeccable/`, `supabase/.temp/`.

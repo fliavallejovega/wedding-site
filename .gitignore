@@ -46,3 +46,12 @@ public/sw.js.map
 
 # restore points locales
 /.backups
+
+# auditorías / herramientas locales (no runtime)
+/.mobile-audit/
+.mobile-audit-*.html
+.mobile-audit-report.json
+/.impeccable/
+
+# Supabase CLI (local)
+supabase/.temp/
